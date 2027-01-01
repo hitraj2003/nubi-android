@@ -1,5 +1,8 @@
 package app.nubi.phone
 
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
@@ -48,7 +51,10 @@ fun NubiTheme(dark: Boolean, content: @Composable () -> Unit) {
     val base = if (ink.dark) darkColorScheme() else lightColorScheme()
     // For what Android draws itself: dialogs, the text cursor, the mark on selected text.
     val colors = base.copy(primary = ink.text, onPrimary = ink.page, surface = ink.page, onSurface = ink.text, surfaceContainerHigh = ink.to, onSurfaceVariant = ink.quiet, background = ink.page, onBackground = ink.text)
-    CompositionLocalProvider(LocalInk provides ink) { MaterialTheme(colors, content = content) }
+    // The pages are drawn for a phone 400 dp wide. On a narrower one all gets a little smaller, unless the person wants large text.
+    val own = LocalDensity.current
+    val fit = if (own.fontScale > 1.3f) 1f else (LocalConfiguration.current.screenWidthDp / 400f).coerceIn(0.92f, 1f)
+    CompositionLocalProvider(LocalInk provides ink, LocalDensity provides Density(own.density * fit, own.fontScale)) { MaterialTheme(colors, content = content) }
 }
 
 /** Text in Nubi's own type. Sizes grow with the text size set on the phone. */

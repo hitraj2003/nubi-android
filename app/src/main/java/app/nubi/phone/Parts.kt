@@ -68,8 +68,8 @@ fun Logo(provider: Provider, modifier: Modifier = Modifier) =
     if (provider == Provider.CODEX) Sign(Icons.codex, 20.dp, Ink.codex, provider.title, modifier) else Sign(Icons.claude, 20.dp, Ink.claude, provider.title, modifier)
 
 @Composable
-fun IconButton(icon: ImageVector, name: String, color: Color = Ink.text, size: Dp = 24.dp, onClick: () -> Unit) =
-    Box(Modifier.size(48.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), Alignment.Center) { Sign(icon, size, color, name) }
+fun IconButton(icon: ImageVector, name: String, color: Color = Ink.text, size: Dp = 24.dp, fill: Color = Color.Transparent, onClick: () -> Unit) =
+    Box(Modifier.size(48.dp).clip(CircleShape).background(fill).clickable(role = Role.Button, onClick = onClick), Alignment.Center) { Sign(icon, size, color, name) }
 
 enum class Look { MAIN, TILE, PLAIN }
 

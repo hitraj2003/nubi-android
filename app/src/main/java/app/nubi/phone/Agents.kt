@@ -56,7 +56,7 @@ fun AgentsList(store: Store) {
     val away = store.pc == Pc.OFFLINE
     TabPage({
         Head(store, if (none) if (away) "Agents" else "No agents yet" else if (waiting.isEmpty()) if (away) "Agents" else "Nothing needs you" else if (waiting.size == 1) "One needs you" else "${waiting.size} need you",
-            if (none) "" else "${working.size} working, ${finished.size} finished") { if (store.canStart && !away) IconButton(Icons.plus, "New task") { hub.go("new") } }
+            if (none) "" else "${working.size} working, ${finished.size} finished") { if (store.canStart && !away) IconButton(Icons.plus, "New task", fill = Ink.tile) { hub.go("new") } }
     }) {
         if (none && !away) {
             Words("Start Claude Code or Codex on the PC", 22, Modifier.fillMaxWidth().padding(top = 30.dp), bold = true, center = true)

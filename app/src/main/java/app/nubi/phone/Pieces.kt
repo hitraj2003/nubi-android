@@ -80,8 +80,9 @@ fun Entry(icon: ImageVector, title: String, detail: String = "", warn: Boolean =
 fun Goes(icon: ImageVector, title: String, detail: String = "", warn: Boolean = false, onClick: () -> Unit) = Entry(icon, title, detail, warn, end = { Sign(Icons.go, 18.dp, Ink.quiet) }, onClick = onClick)
 
 @Composable
-fun Toggle(title: String, on: Boolean, detail: String = "", change: (Boolean) -> Unit) =
+fun Toggle(title: String, on: Boolean, detail: String = "", icon: ImageVector? = null, change: (Boolean) -> Unit) =
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).toggleable(on, role = Role.Switch, onValueChange = change).heightIn(min = 56.dp).padding(8.dp, 6.dp), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        if (icon != null) Sign(icon)
         Column(Modifier.weight(1f)) {
             Words(title, bold = true)
             if (detail.isNotEmpty()) Words(detail, 15, color = Ink.quiet)
@@ -132,7 +133,7 @@ fun Head(store: Store, title: String, detail: String = "", more: @Composable () 
     val hub = hub()
     Row(Modifier.hanging(28.dp).padding(start = 20.dp, end = 12.dp, top = 10.dp, bottom = 16.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Words(title, 24, Modifier.semantics { heading() }, bold = true)
+            Words(title, 26, Modifier.semantics { heading() }, bold = true)
             val silent = store.silent
             if (silent != null) Words(silent, 15, color = if (store.trying) Ink.quiet else Ink.warn) else if (detail.isNotEmpty()) Words(detail, 15, color = Ink.quiet)
         }
@@ -184,7 +185,7 @@ fun clock(context: Context, ms: Long): String = if (DateUtils.isToday(ms)) DateF
 fun day(context: Context, ms: Long, parts: String) = DateFormat.format(DateFormat.getBestDateTimePattern(context.resources.configuration.locales[0], parts), ms).toString()
 @Composable fun clock(ms: Double) = clock(LocalContext.current, ms.toLong())
 @Composable fun bytes(n: Double): String = Formatter.formatShortFileSize(LocalContext.current, n.toLong())
-fun minutes(ms: Double) = DateUtils.formatElapsedTime((ms / 1000).toLong())
+fun minutes(ms: Double) = DateUtils.formatElapsedTime((ms / 1000).toLong()).removePrefix("0")
 
 fun Hub.copy(text: String, word: String = "Copied to this phone") {
     app.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("Nubi", text))

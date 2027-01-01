@@ -117,7 +117,7 @@ private fun Updates() {
         looking = true
         scope.launch { try { said = if (!Release.look(hub)) "GitHub did not answer. Is this phone online?" else if (hub.update == null) "Version ${Release.own(hub)} is the newest" else "" } finally { looking = false } }
     }
-    Toggle("Look by itself", daily, "Once a day, on GitHub") { daily = it; hub.prefs.edit { putBoolean("update look", it) } }
+    Toggle("Look by itself", daily, "Once a day, on GitHub", Icons.day) { daily = it; hub.prefs.edit { putBoolean("update look", it) } }
 }
 
 @Composable

@@ -1,5 +1,11 @@
 package app.nubi.phone
 
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -24,7 +30,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.getValue
@@ -58,13 +63,13 @@ fun ControlsPage(store: Store) {
     val hub = hub()
     val controls = store.parts?.controls
     val tiles = sorted(controls?.tiles.orEmpty(), store.saved).filter { it.id !in store.saved.hidden }
-    TabPage({ Head(store, "Controls", store.name + if (store.pc == Pc.LOCKED) ", locked" else "") { if (controls != null) IconButton(Icons.pen, "Choose the tiles") { hub.go("tiles") } } }) {
+    TabPage({ Head(store, "Controls", store.name + if (store.pc == Pc.LOCKED) ", locked" else "") { if (controls != null) Box(Modifier.heightIn(min = 48.dp).clip(CircleShape).background(Ink.tile).clickable(role = Role.Button, onClickLabel = "Choose the tiles") { hub.go("tiles") }.padding(horizontal = 16.dp), Alignment.Center) { Words("Edit", bold = true) } } }) {
         Column(Modifier.needs(store), Arrangement.spacedBy(10.dp)) {
             store.parts?.music?.let { Player(store, it) }
             tiles.filter { it.kind == "level" }.forEach { key(it.id) { Level(store, it) } }
             Tiles(store, tiles.filter { it.kind != "level" }, 2)
             if (!controls?.outputs.isNullOrEmpty()) Outputs(store, controls.outputs)
-            if (tiles.isEmpty()) Empty(if (store.silent == null) "Every tile is hidden. The pen above brings them back." else "The tiles show up when the PC is back.")
+            if (tiles.isEmpty()) Empty(if (store.silent == null) "Every tile is hidden. Edit brings them back." else "The tiles show up when the PC is back.")
         }
     }
 }
@@ -74,8 +79,9 @@ fun sorted(tiles: List<Controls.Tile>, saved: Saved) = saved.tiles.mapNotNull { 
 
 @Composable
 fun Tiles(store: Store, tiles: List<Controls.Tile>, columns: Int, small: Boolean = false) = tiles.chunked(columns).forEach { row ->
-    Row(horizontalArrangement = Arrangement.spacedBy(if (small) 8.dp else 10.dp)) {
-        row.forEach { key(it.id) { Tile(store, it, small, Modifier.weight(1f)) } }
+    // All as high as the highest one.
+    Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(if (small) 8.dp else 10.dp)) {
+        row.forEach { key(it.id) { Tile(store, it, small, Modifier.weight(1f).fillMaxHeight()) } }
         repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
     }
 }
@@ -135,16 +141,17 @@ fun Level(store: Store, tile: Controls.Tile) {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Slide(value: Float, most: Float, name: String, modifier: Modifier = Modifier, color: Color = Ink.text, change: (Float) -> Unit, done: () -> Unit = {}) {
-    val colors = SliderDefaults.colors(thumbColor = color, activeTrackColor = color, inactiveTrackColor = Ink.track)
-    Slider(value.coerceIn(0f, most), change, modifier.semantics { contentDescription = name }, valueRange = 0f..most, onValueChangeFinished = done, colors = colors,
-        track = { SliderDefaults.Track(it, colors = colors, drawStopIndicator = null) })
+    val track = Ink.track
+    Slider(value.coerceIn(0f, most), change, modifier.semantics { contentDescription = name }, valueRange = 0f..most, onValueChangeFinished = done,
+        thumb = { Box(Modifier.size(26.dp).shadow(3.dp, CircleShape).background(Color.White, CircleShape)) },
+        track = { Box(Modifier.fillMaxWidth().height(4.dp).clip(CircleShape).background(track).drawBehind { drawRect(color, size = Size(size.width * (it.value / most), size.height)) }) })
 }
 
 @Composable
 fun Outputs(store: Store, outputs: List<Controls.Output>, modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     var open by remember { mutableStateOf(false) }
-    Box(modifier.clip(RoundedCornerShape(20.dp)).background(Ink.tile)) {
+    Box(modifier.clip(RoundedCornerShape(20.dp)).background(Ink.tile).padding(horizontal = 6.dp)) {
         Entry(Icons.airplay, "Sound comes from", outputs.find { it.on }?.name.orEmpty()) { open = true }
         DropdownMenu(open, { open = false }) {
             outputs.forEach { one -> DropdownMenuItem({ Words(one.name, bold = one.on) }, { open = false; scope.launch { store.act("output") { put("output", one.id) } } }, trailingIcon = { if (one.on) Sign(Icons.check, name = "In use") }) }

@@ -12,13 +12,13 @@ import androidx.compose.ui.unit.dp
 private val black = SolidColor(Color.Black)
 private fun nodes(data: String) = PathParser().parsePathString(data).toNodes()
 private fun line(data: String) = ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
-    .addPath(nodes(data), stroke = black, strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round).build()
+    .addPath(nodes(data), stroke = black, strokeLineWidth = 1.7f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round).build()
 private fun solid(data: String) = ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
     .addPath(nodes(data), pathFillType = PathFillType.EvenOdd, fill = black).build()
 
 /** Several shapes: "L" is drawn as a line, "F" is filled. */
 private fun mix(data: String) = ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f).apply {
-    data.split('|').forEach { if (it[0] == 'F') addPath(nodes(it.drop(1)), fill = black) else addPath(nodes(it.drop(1)), stroke = black, strokeLineWidth = 2f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) }
+    data.split('|').forEach { if (it[0] == 'F') addPath(nodes(it.drop(1)), fill = black) else addPath(nodes(it.drop(1)), stroke = black, strokeLineWidth = 1.7f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) }
 }.build()
 
 /** The icons of the mockup. */
@@ -56,16 +56,17 @@ object Icons {
     val emoji = mix("LM3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z|LM8 14a4.5 4.5 0 0 0 8 0M9 9.5h.01M15 9.5h.01")
     val face = mix("LM4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2M9 9v1M15 9v1M12 9v3.500h-1M9 15.500a4.500 4.500 0 0 0 6 0")
     val filter = mix("LM3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0z|LM12 3v18M12 8l4.5-4M12 13l7-7M12 18l8.5-8.5")
-    val focus = mix("FM12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z")
+    val focus = mix("LM12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z")
     val gear = mix("LM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z|LM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3.1 14H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6 1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 19.4 9 1.7 1.7 0 0 0 20.9 10H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z")
     val grid = mix("LM5 3h3a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-3a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2z|LM16 3h3a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-3a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2z|LM5 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-3a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2z|LM16 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1 -2 2h-3a2 2 0 0 1 -2 -2v-3a2 2 0 0 1 2 -2z")
     val hot = mix("LM10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0z|LM16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2")
-    val mic = mix("FM12 2h0a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3z|LM12 2h0a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3z|LM5 11a7 7 0 0 0 14 0M12 18v4")
+    val mic = mix("LM12 2h0a3 3 0 0 1 3 3v6a3 3 0 0 1 -3 3h0a3 3 0 0 1 -3 -3v-6a3 3 0 0 1 3 -3z|LM5 11a7 7 0 0 0 14 0M12 18v4")
+    val micOff = mix("LM2 2l20 20M18.9 13.2A7 7 0 0 0 19 12v-1M5 11v1a7 7 0 0 0 12 5M15 9.3V5a3 3 0 0 0-5.7-1.3M9 9v3a3 3 0 0 0 5.1 2.1M12 19v3")
     val minus = mix("LM5 12h14")
     val mono = mix("LM11 5 6 9H3v6h3l5 4z|LM15 12h6")
     val music = mix("LM9 18V5l12-2v13|LM3 18a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z|LM15 16a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z")
     val next = mix("FM13 6v12l8-6zM3 6v12l8-6z")
-    val night = mix("FM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z|LM7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z|LM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8")
+    val night = mix("LM12 10V2M4.9 10.9l1.4 1.4M2 18h2M20 18h2M19.1 10.9l-1.4 1.4M22 22H2M16 6l-4 4-4-4M16 18a4 4 0 0 0-8 0")
     val pause = mix("FM7.2 4h1.6a1.2 1.2 0 0 1 1.2 1.2v13.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-13.6a1.2 1.2 0 0 1 1.2 -1.2z|FM15.2 4h1.6a1.2 1.2 0 0 1 1.2 1.2v13.6a1.2 1.2 0 0 1 -1.2 1.2h-1.6a1.2 1.2 0 0 1 -1.2 -1.2v-13.6a1.2 1.2 0 0 1 1.2 -1.2z")
     val pen = mix("LM4 20h4L19 9l-4-4L4 16zM13 7l4 4")
     val play = mix("FM7 4.5v15c0 .8.9 1.3 1.6.8l11.5-7.5c.6-.4.6-1.2 0-1.6L8.6 3.7C7.9 3.2 7 3.7 7 4.5z")
@@ -80,11 +81,11 @@ object Icons {
     val shot = mix("LM4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3|LM9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0z")
     val skill = mix("LM12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.400z")
     val sleep = mix("LM20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z|LM15 4h4l-4 4h4")
-    val sun = mix("FM8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z|LM8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z|LM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4")
+    val sun = mix("LM8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0z|LM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4")
     val sync = mix("LM20 11a8 8 0 0 0-14.3-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14.3 4L20 15M20 20v-5h-5")
     val timer = mix("LM4 13a8 8 0 1 0 16 0a8 8 0 1 0 -16 0z|LM12 9v4l2.5 2M9 2h6")
     val tool = mix("LM14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z")
-    val vol = mix("FM11 5 6 9H2v6h4l5 4z|LM11 5 6 9H2v6h4l5 4z|LM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14")
+    val vol = mix("LM11 5 6 9H2v6h4l5 4z|LM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14")
     val warn = mix("LM12 4 2.500 20h19zM12 10v4.500M12 17.500v.01")
     val words = mix("LM4 6h16M4 12h11M4 18h7")
     val dl = mix("LM12 3v12M7 10l5 5 5-5M5 21h14")
@@ -102,7 +103,7 @@ object Icons {
     val app = mix("LM7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z")
 
     /** The tiles of the notch, by the names of `CATALOG` on the PC. */
-    private val tiles = mapOf("wifi" to wifi, "bt" to bt, "air" to air, "hot" to hot, "bri" to sun, "vol" to vol, "focus" to focus, "night" to night, "saver" to saver, "project" to project, "share" to share, "settings" to gear, "lock" to lock, "sleep" to sleep, "shot" to shot, "record" to record, "camera" to camera, "calc" to calc, "timer" to timer, "clip" to clip, "emoji" to emoji, "captions" to captions, "dark" to dark, "rotate" to rotate, "filter" to filter, "micmute" to mic, "mono" to mono, "awake" to awake, "output" to airplay, "batt" to battery)
+    private val tiles = mapOf("wifi" to wifi, "bt" to bt, "air" to air, "hot" to hot, "bri" to sun, "vol" to vol, "focus" to focus, "night" to night, "saver" to saver, "project" to project, "share" to share, "settings" to gear, "lock" to lock, "sleep" to sleep, "shot" to shot, "record" to record, "camera" to camera, "calc" to calc, "timer" to timer, "clip" to clip, "emoji" to emoji, "captions" to captions, "dark" to dark, "rotate" to rotate, "filter" to filter, "micmute" to micOff, "mono" to mono, "awake" to awake, "output" to airplay, "batt" to battery)
     fun tile(id: String) = tiles[id] ?: app
 
     // Made from crates/nubi-app/assets/claude.svg and codex.svg.
