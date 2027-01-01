@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +30,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
@@ -44,7 +44,7 @@ fun NewTask(store: Store, back: () -> Unit, started: (Int) -> Unit) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     val place = store.folders.find { it.id == folder } ?: store.folders.firstOrNull()
     val ready = store.canStart && store.pc != Pc.OFFLINE
     Sheet({ Top("New task", back, store.name) }, {
@@ -86,7 +86,7 @@ private fun FolderRow(folder: Shown.Folder, on: Boolean, onClick: () -> Unit) =
 fun Starting(store: Store, id: Int, back: () -> Unit, again: () -> Unit, open: (String) -> Unit) {
     val start = store.starts.find { it.id == id }
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     var busy by remember { mutableStateOf(false) }
     LaunchedEffect(start?.key) { start?.key?.let { store.task = ""; open(it) } }
     val folder = store.folders.find { it.id == start?.folder }

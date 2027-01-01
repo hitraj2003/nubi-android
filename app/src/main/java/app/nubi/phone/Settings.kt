@@ -1,5 +1,7 @@
 package app.nubi.phone
 
+import androidx.core.content.edit
+import androidx.activity.compose.LocalActivity
 import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -70,7 +72,7 @@ private fun PcRow(pc: Store, width: Dp, end: @Composable () -> Unit, onClick: ()
 fun SettingsPage(store: Store) = Scrolls("Settings") {
     val hub = hub()
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     Heading("PCs")
     hub.pcs.forEach { pc -> PcRow(pc, 52.dp, { Sign(Icons.go, 18.dp, Ink.quiet) }) { hub.go("pc", pc = pc.id) } }
     if (!hub.demo) Goes(Icons.plus, "Connect another PC") { hub.go("pair") }
@@ -84,16 +86,45 @@ fun SettingsPage(store: Store) = Scrolls("Settings") {
     Goes(Icons.phone, "If you lose this phone") { hub.go("lost") }
     Heading("This app")
     Goes(Icons.bell, "Notifications") { hub.go("notices") }
+    Updates()
     Heading("Look")
     val looks = listOf("system", "dark", "light")
     Choose(listOf("As the phone", "Dark", "Light"), looks.indexOf(hub.look)) { hub.changeLook(looks[it]) }
+}
+
+/** Only when there is a newer version. The download opens in the browser, and Android asks before it installs. */
+@Composable
+fun UpdateRow(modifier: Modifier = Modifier) {
+    val hub = hub()
+    val context = LocalContext.current
+    val new = hub.update?.takeIf { !hub.demo } ?: return
+    Box(modifier) {
+        Goes(Icons.dl, "Nubi ${new.version} is ready", "Download it, then open the file to install") {
+            try { context.startActivity(Intent(Intent.ACTION_VIEW, new.link!!.toUri())) } catch (_: android.content.ActivityNotFoundException) { hub.problem = "This phone has no browser" }
+        }
+    }
+}
+
+@Composable
+private fun Updates() {
+    val hub = hub()
+    val scope = rememberCoroutineScope()
+    var looking by remember { mutableStateOf(false) }
+    var said by remember { mutableStateOf("") }
+    var daily by remember { mutableStateOf(hub.prefs.getBoolean("update look", true)) }
+    if (hub.update != null && !hub.demo) UpdateRow()
+    else Entry(Icons.sync, if (looking) "Looking for an update" else "Look for an update", said.ifEmpty { "This is version ${Release.own(hub)}" }, enabled = !looking) {
+        looking = true
+        scope.launch { try { said = if (!Release.look(hub)) "GitHub did not answer. Is this phone online?" else if (hub.update == null) "Version ${Release.own(hub)} is the newest" else "" } finally { looking = false } }
+    }
+    Toggle("Look by itself", daily, "Once a day, on GitHub") { daily = it; hub.prefs.edit { putBoolean("update look", it) } }
 }
 
 @Composable
 fun PcSettings(store: Store) = Scrolls(store.name) {
     val hub = hub()
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     var forgetting by remember { mutableStateOf(false) }
     var removing by remember { mutableStateOf<Phone?>(null) }
     var stored by remember { mutableStateOf(!hub.demo && Vault.has(activity, store.id)) }

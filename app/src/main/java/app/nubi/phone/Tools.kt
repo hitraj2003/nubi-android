@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.activity.compose.LocalActivity
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
@@ -362,7 +363,7 @@ private fun Fact(name: String, detail: String, value: String) = Row(Modifier.fil
 private fun TerminalCard(store: Store) {
     val hub = hub()
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     val on = store.can?.terminal == true
     var busy by remember { mutableStateOf(false) }
     Column(Modifier.fillMaxWidth().needs(store).background(Ink.row, RoundedCornerShape(24.dp)).padding(20.dp), Arrangement.spacedBy(8.dp)) {

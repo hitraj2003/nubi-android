@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -96,6 +97,8 @@ fun Card(radius: Dp, onClick: () -> Unit, modifier: Modifier = Modifier, enabled
 
 @Composable
 fun NeedCard(agent: Agent, pc: String = "", onClick: () -> Unit) = Card(22.dp, onClick) {
+    // With large text the name needs the whole line.
+    val large = LocalDensity.current.fontScale > 1.3f
     Column(Modifier.padding(18.dp, 16.dp), Arrangement.spacedBy(8.dp)) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Logo(agent.provider)
@@ -103,8 +106,9 @@ fun NeedCard(agent: Agent, pc: String = "", onClick: () -> Unit) = Card(22.dp, o
                 Words(agent.name, 15, Modifier.weight(1f, false), bold = true, lines = 1)
                 if (pc.isNotEmpty()) Words(pc, 15, color = Ink.quiet, lines = 1)
             }
-            Words("Waiting ${ago(agent.since)}", 15, color = Ink.warn)
+            if (!large) Words("Waiting ${ago(agent.since)}", 15, color = Ink.warn)
         }
+        if (large) Words("Waiting ${ago(agent.since)}", 15, color = Ink.warn)
         Words(if (agent.state == Agent.State.PERMISSION) "Wants your OK" else agent.questions.firstOrNull()?.question ?: "Asks something on the PC", 20, bold = true)
         if (agent.state == Agent.State.PERMISSION) Words(agent.command.replace('\n', ' '), 14, lines = 1, mono = true)
     }

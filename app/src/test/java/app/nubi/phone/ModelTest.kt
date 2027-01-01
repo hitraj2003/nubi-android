@@ -168,4 +168,15 @@ class ModelTest {
     }
 
     @Test fun nullsAreNotText() = assertNull(json.parseToJsonElement("""{"error":null}""").jsonObject["error"].text())
+
+    @Test fun aNewerVersionIsFound() {
+        assertTrue(Release.isNewer("0.2", "0.1") && Release.isNewer("0.1.1", "0.1") && Release.isNewer("0.10", "0.9") && Release.isNewer("1.0", "0.9.9"))
+        assertFalse(Release.isNewer("0.1", "0.1") || Release.isNewer("0.1.0", "0.1") || Release.isNewer("0.1", "0.2") || Release.isNewer("soon", "0.1"))
+        val home = Release.HOME + "releases/"
+        val app = Release.Asset("nubi.apk", home + "download/v0.2/nubi.apk")
+        assertEquals(app.browser_download_url, Release("v0.2", home + "tag/v0.2", listOf(Release.Asset("notes.txt", home + "notes.txt"), app)).link)
+        assertEquals(home + "tag/v0.2", Release("v0.2", home + "tag/v0.2").link)
+        // Never to another place.
+        assertEquals(null, Release("v0.2", "https://example.com/", listOf(Release.Asset("nubi.apk", "https://example.com/nubi.apk"))).link)
+    }
 }

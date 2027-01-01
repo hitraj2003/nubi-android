@@ -35,6 +35,7 @@ fun Home(store: Store) {
     val hub = hub()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
         PcTop(store)
+        UpdateRow(Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
         Column(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 28.dp), Arrangement.spacedBy(8.dp)) {
             if (store.pc != Pc.OFFLINE) {
                 val waiting = store.waiting

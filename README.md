@@ -2,7 +2,7 @@
 
 The Android companion of [Nubi](https://github.com/hitraj2003/nubi-notch), the notch for Claude Code and Codex on Windows. It connects to Nubi on your PC over an encrypted line (iroh). Kotlin and Compose, Android 8 or newer.
 
-Early version: it needs Nubi 0.1.9 or newer on the PC, and there is no signed release yet.
+Early version: it needs Nubi 0.1.9 or newer on the PC. Download it from the [latest release](https://github.com/hitraj2003/nubi-android/releases/latest); it looks for newer versions once a day, and you can turn that off in its settings.
 
 ## Build
 

@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -33,7 +34,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -207,7 +207,7 @@ private fun Questions(store: Store, agent: Agent) {
 private fun Permission(store: Store, agent: Agent, back: () -> Unit) {
     var busy by remember { mutableStateOf(false) }
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     // The request that was on the screen when it was tapped, even if another one follows.
     val request = agent.request ?: return
     fun decide(how: suspend () -> Unit) {

@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.activity.compose.LocalActivity
 import android.content.Intent
 import android.graphics.Color
 import android.os.Build
@@ -134,10 +135,10 @@ class MainActivity : FragmentActivity() {
 
 /** What the button that asks for proof says. */
 @Composable
-fun proof() = if ((LocalContext.current as MainActivity).hasFinger) "with fingerprint" else "with your screen lock"
+fun proof() = if ((LocalActivity.current as MainActivity).hasFinger) "with fingerprint" else "with your screen lock"
 
 @Composable
-fun proofIcon() = if ((LocalContext.current as MainActivity).hasFinger) Icons.finger else Icons.lock
+fun proofIcon() = if ((LocalActivity.current as MainActivity).hasFinger) Icons.finger else Icons.lock
 
 /** The tabs of this PC. A tab is there when the PC can fill it. */
 private fun tabs(store: Store) = listOfNotNull(
@@ -226,7 +227,7 @@ private fun Samples(hub: Hub) = Row(Modifier.fillMaxWidth().background(Ink.act).
 
 @Composable
 private fun Closed(hub: Hub) {
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     val scope = rememberCoroutineScope()
     fun open() { scope.launch { if (activity.isOwner("Open Nubi")) hub.closed = false } }
     LaunchedEffect(Unit) { open() }

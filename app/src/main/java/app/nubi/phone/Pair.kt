@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.activity.compose.LocalActivity
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.BackHandler
@@ -125,7 +126,7 @@ fun TypeCode(hub: Hub) = Scrolls("Type the code") {
 
 @Composable
 private fun Scanner(cancel: () -> Unit, found: (String) -> Unit) {
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     val camera = remember { LifecycleCameraController(activity) }
     DisposableEffect(Unit) {
         val worker = Executors.newSingleThreadExecutor()

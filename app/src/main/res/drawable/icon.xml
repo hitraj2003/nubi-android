@@ -1,6 +1,6 @@
-<!-- The logo, crates/nubi-app/assets/nubi-logo.png, redrawn: the ghost under its arc. -->
+<!-- The logo, crates/nubi-app/assets/nubi-logo.png, redrawn with its measures: the ghost under its arc. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <path android:pathData="M28,56a26,26 0 0 1 52,0" android:strokeColor="#DD7755" android:strokeWidth="4.6" android:strokeLineCap="round" />
-    <path android:fillColor="#0A0908" android:pathData="M32,108C35,100 36,94 36,86V60C36,48 44,40 54,40S72,48 72,60V86C72,94 73,100 76,108Z" />
-    <path android:fillColor="#FFFFFF" android:pathData="M48,53.5a2.9,4.2 0 1 0 0.01,0zM60,53.5a2.9,4.2 0 1 0 0.01,0z" />
+    <path android:pathData="M28,56a26,26 0 0 1 52,0" android:strokeColor="#D97757" android:strokeWidth="5" android:strokeLineCap="round" />
+    <path android:fillColor="#000000" android:pathData="M28,90C34,89.500 35.400,85 35.400,79V55.600a18.600,18.600 0 0 1 37.200,0V79C72.600,85 74,89.500 80,90V108H28Z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M47.500,47.500a3.700,5 0 1 0 0.010,0zM60.500,47.500a3.700,5 0 1 0 0.010,0z" />
 </vector>

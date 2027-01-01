@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +22,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
@@ -72,7 +72,7 @@ fun SyncFiles(store: Store, kind: String) = Scrolls(kind.replaceFirstChar(Char::
 fun SyncText(store: Store, id: String, name: String) {
     val hub = hub()
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     var was by remember { mutableStateOf<FileText?>(null) }
     var text by remember { mutableStateOf("") }
     var busy by remember { mutableStateOf(true) }
@@ -135,7 +135,7 @@ fun ClashPage(store: Store, id: String) {
 fun JoinPage(store: Store, id: String) {
     val hub = hub()
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     val join = store.parts?.sync?.joins?.find { it.id == id } ?: return Scrolls("New PC") { Empty("This is settled.") }
     var busy by remember { mutableStateOf(false) }
     fun answer(yes: Boolean) {

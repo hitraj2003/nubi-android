@@ -57,6 +57,8 @@ class Hub(val app: Application) {
     var said by mutableStateOf<String?>(null)
     /** Counts what the PCs did, for the vibration. */
     var worked by mutableIntStateOf(0)
+    /** A newer version of this app, when there is one. */
+    var update by mutableStateOf<Release?>(null)
     var tab by mutableStateOf("pc")
     /** The pages above the tabs, the last one on top. */
     var pages by mutableStateOf(emptyList<Spot>())
@@ -108,6 +110,7 @@ class Hub(val app: Application) {
         if (left > 0 && !staying && SystemClock.elapsedRealtime() - left > STAY) pcs.forEach { it.stop() }
         left = 0
         pcs.forEach { it.start() }
+        scope.launch { Release.lookSometimes(this@Hub) }
     }
 
     /** The app went to the back. The lines stay a moment: for a look at another app, and for the phone's own lock screen. */

@@ -1,5 +1,6 @@
 package app.nubi.phone
 
+import androidx.activity.compose.LocalActivity
 import android.util.Base64
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -28,7 +29,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -57,7 +57,7 @@ private enum class Step { ASKING, TYPING, WORKING, DONE, FAILED }
 fun UnlockPage(store: Store) {
     val hub = hub()
     val scope = rememberCoroutineScope()
-    val activity = LocalContext.current as MainActivity
+    val activity = LocalActivity.current as MainActivity
     var step by remember { mutableStateOf(if (!hub.demo && Vault.has(activity, store.id)) Step.ASKING else Step.TYPING) }
     var why by remember { mutableStateOf("") }
     var pin by remember { mutableStateOf("") }
