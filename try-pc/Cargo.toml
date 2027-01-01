@@ -1,0 +1,16 @@
+[package]
+name = "try-pc"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# On its own, so that Nubi's workspace does not build it.
+[workspace]
+
+[dependencies]
+nubi-phone = { path = "../../../crates/nubi-phone" }
+serde_json = { version = "1", features = ["preserve_order"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time"] }
+
+[profile.dev]
+debug = false
