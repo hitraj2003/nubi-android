@@ -1,8 +1,14 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.plugin.compose")
     id("org.jetbrains.kotlin.plugin.serialization")
 }
+
+// The release key is not in git. "nubi.signing" in local.properties names a file with file, password and alias; without it the release app stays unsigned.
+fun properties(file: File) = Properties().apply { if (file.exists()) file.inputStream().use { load(it) } }
+val signing = properties(rootProject.file("local.properties")).getProperty("nubi.signing")?.let { properties(file(it)) }
 
 android {
     namespace = "app.nubi.phone"
@@ -15,6 +21,15 @@ android {
         versionName = "0.1"
         // Phones, and the emulator on a PC. Each adds about 18 MB for iroh.
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
+    }
+    if (signing != null) {
+        signingConfigs.create("release") {
+            storeFile = file(signing.getProperty("file"))
+            storePassword = signing.getProperty("password")
+            keyAlias = signing.getProperty("alias")
+            keyPassword = signing.getProperty("password")
+        }
+        buildTypes.getByName("release").signingConfig = signingConfigs.getByName("release")
     }
     buildFeatures { compose = true }
     // iroh's desktop libraries, of no use on a phone.
